@@ -1,5 +1,5 @@
 {
-  "name": "personal Assistant GKV_Groq mit multiplem Abruf_Pilot copy_ohne Wissensdatenbank",
+  "name": "GKV Assistant – email triage and reply drafts",
   "nodes": [
     {
       "parameters": {
@@ -113,13 +113,7 @@
       ],
       "id": "30f95923-7087-4637-9b17-bed1a9b4401b",
       "name": "Gmail Labels abrufen",
-      "webhookId": "cb0f9b56-2de2-4e5a-a364-e58f6a6ced2e",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "bHw96IRSG6IJR90W",
-          "name": "Gmail account"
-        }
-      }
+      "webhookId": "746f2216-d3ef-4eb3-ba63-285a0511948f"
     },
     {
       "parameters": {
@@ -148,13 +142,7 @@
       ],
       "id": "941dc006-5d14-43d7-9739-449b0af377ac",
       "name": "Priorität des Labels setzen",
-      "webhookId": "7c9b8704-2c29-41ac-9ac7-9e565d3ae734",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "bHw96IRSG6IJR90W",
-          "name": "Gmail account"
-        }
-      }
+      "webhookId": "94cdfab9-b36d-40e0-b104-46e0837871c6"
     },
     {
       "parameters": {
@@ -208,18 +196,12 @@
       ],
       "id": "1076ef37-8250-4054-a41b-21812059492a",
       "name": "Antwort versenden an den Kunden",
-      "webhookId": "e0f382e5-bc92-48cf-9ecf-c451741b32fb",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "bHw96IRSG6IJR90W",
-          "name": "Gmail account"
-        }
-      }
+      "webhookId": "ec1b6ea7-c84f-464f-b5f7-76fbee864e64"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "sendTo": "robert.waechter@student.smartfuturecampus.de",
+        "sendTo": "advisor@example.com",
         "subject": "=Antwortentwurf zur Freigabe: {{ $('Analyse Assistent').item.json.output.thema }}",
         "message": "={{ $json.output }}",
         "responseType": "customForm",
@@ -266,17 +248,11 @@
       ],
       "id": "ad0bc096-cd67-49df-a597-da15c0e3949b",
       "name": "Antwortentwurf zur Freigabe an den Berater",
-      "webhookId": "1cd0188b-8c58-4dbf-bffd-7b55b0a7f77a",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "bHw96IRSG6IJR90W",
-          "name": "Gmail account"
-        }
-      }
+      "webhookId": "0877cdba-93d1-4558-9ac6-10847f8b69e9"
     },
     {
       "parameters": {
-        "sendTo": "robert.waechter@student.smartfuturecampus.de",
+        "sendTo": "advisor@example.com",
         "subject": "=Manuelle Prüfung erforderlich: {{ $('Analyse Assistent').item.json.output.thema }}",
         "message": "=Dieser Fall wurde nicht automatisch beantwortet.  Anliegen: {{ $('Analyse Assistent').item.json.output.anliegen }} Priorität: {{ $('Analyse Assistent').item.json.output.prioritaet_bezeichnung }} Grund für die Prüfung: {{ $('Analyse Assistent').item.json.output.pruefungsgrund }} Fehlende Informationen: {{ $('Analyse Assistent').item.json.output.fehlende_informationen.join(', ') }}",
         "options": {}
@@ -289,13 +265,7 @@
       ],
       "id": "a8f764a4-a8f0-422c-a4a4-d59a133a0d3a",
       "name": "Hinweis manuelle Prüfung an den Berater",
-      "webhookId": "9ed4af15-3cb4-4ec0-8285-272ce834dc67",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "bHw96IRSG6IJR90W",
-          "name": "Gmail account"
-        }
-      }
+      "webhookId": "51ba15dc-15fe-4210-a44b-0aed7e3e43cc"
     },
     {
       "parameters": {
@@ -310,7 +280,7 @@
             {
               "id": "d0a63836-b74c-4caf-a0ad-f637d9dc4b8e",
               "leftValue": "={{ $json.data.Entscheidung }}",
-              "rightValue": "Nicht freigeben",
+              "rightValue": "Nicht Freigeben",
               "operator": {
                 "type": "string",
                 "operation": "notEquals"
@@ -344,13 +314,7 @@
         -64
       ],
       "id": "eb406f7a-6ce3-45a0-bdc9-19d0e804294e",
-      "name": "Modell für strukturierte Analyse",
-      "credentials": {
-        "groqApi": {
-          "id": "jOXSAAOdTcdG7ZFq",
-          "name": "Groq account"
-        }
-      }
+      "name": "Modell für strukturierte Analyse"
     },
     {
       "parameters": {
@@ -366,13 +330,7 @@
         80
       ],
       "id": "6539470b-bbe7-4b0b-a384-361b925e9f3f",
-      "name": "Modell für Formatkorrektur",
-      "credentials": {
-        "groqApi": {
-          "id": "jOXSAAOdTcdG7ZFq",
-          "name": "Groq account"
-        }
-      }
+      "name": "Modell für Formatkorrektur"
     },
     {
       "parameters": {
@@ -388,13 +346,7 @@
         144
       ],
       "id": "9d0b08b3-272c-4b43-bb65-cc5d6b7bf670",
-      "name": "Modell für Antwortentwurf",
-      "credentials": {
-        "groqApi": {
-          "id": "jOXSAAOdTcdG7ZFq",
-          "name": "Groq account"
-        }
-      }
+      "name": "Modell für Antwortentwurf"
     },
     {
       "parameters": {
@@ -481,13 +433,7 @@
       ],
       "id": "071f9ad0-7869-4c8d-90cd-fea7499f018a",
       "name": "ungelesene Emails abrufen",
-      "webhookId": "39d0d2c7-20ef-4d5b-915a-3edf29c0099b",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "bHw96IRSG6IJR90W",
-          "name": "Gmail account"
-        }
-      }
+      "webhookId": "cc168153-016f-4f40-ae19-3f13a0540ac2"
     },
     {
       "parameters": {
@@ -684,12 +630,6 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "5420c3a5-5b21-4bf6-a120-29d706385934",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "f893ce3deeb3a146d3b5ebabb6a81050d4c4ffc7a66371cfc016c98c50d1c41a"
-  },
   "nodeGroups": [],
-  "id": "NUZPVYxEkXKcqrQz",
   "tags": []
 }
